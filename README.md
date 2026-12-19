@@ -15,7 +15,7 @@
 
 ---
 
-## Ключевые возможности (v3.0)
+## Ключевые возможности (v3.1)
 
 - **Строгий компиляторный пайплайн:** предсказуемая грамматика, явные сообщения об ошибках с номерами строк и колонок (`LexerError`, `ParserError`), полная обратная совместимость с синтаксисом v1 и v2.
 - **Полный набор языковых конструкций:** присваивание (`भवतु`, `अस्मि`), вывод (`अस्ति`), ветвления (`यदि` / `अन्यथायदि` / `अन्यथा`), циклы (`पुनः`, `पुनःपर्यन्तम्`, `प्रत्येकम् ... अन्तः`), функции (`कार्यम्`, `प्रत्यावर्तय`), импорты Python-модулей (`आनय`, `ततः ... आनय`), коллекции, методы, арифметика и логика (`च`, `वा`, `न`).
@@ -111,6 +111,28 @@ pytest -v
 
 ---
 
+## Дружелюбные ошибки (v3.1)
+
+Ошибки лексера и парсера показывают строку и столбец, саму строку кода с указателем `^` и подсказку, если в ключевом слове опечатка (по Деванагари и по латинской транслитерации). CLI печатает ошибку без Python traceback и завершается с кодом `1`.
+
+```text
+$ python-sanskrit run bad.pai
+ParserError: Неожиданный токен PRINT ('अस्ति')
+  --> bad.pai, line 3, col 5
+   |
+ 3 |     अस्ति "da"
+   |     ^
+Hint (line 2): did you mean 'यदि' (yadi)?
+```
+
+Классы `LexerError` и `ParserError` остаются прежними и наследуют общий `SanskritSyntaxError` (подкласс `SyntaxError`). Подсказку можно получить и из Python: `suggest_keyword("yady")` → `"यदि"`.
+
+## Подсветка синтаксиса в VS Code и Cursor
+
+В папке [`editors/vscode/`](editors/vscode/) лежит готовое расширение: подсветка всех ключевых слов санскрита, строк, чисел, комментариев `#` и автозакрытие скобок. Чтобы подключить его, скопируйте папку в `~/.vscode/extensions/` или `~/.cursor/extensions/` и перезапустите редактор (подробно в [`editors/vscode/README.md`](editors/vscode/README.md)).
+
+---
+
 ## Структура проекта
 
 ```text
@@ -129,9 +151,11 @@ PythonSanskrit/
 │   ├── ast_nodes.py                # Узлы абстрактного синтаксического дерева
 │   ├── parser.py                   # Рекурсивный парсер
 │   ├── transpiler.py               # Генератор кода Python 3
+│   ├── diagnostics.py              # Дружелюбные ошибки и подсказки опечаток
 │   ├── sandbox.py                  # Изолированная песочница выполнения
 │   ├── telegram_runtime.py         # Zero-dependency рантайм Telegram Bot API
 │   └── cli.py                      # Интерфейс командной строки
+├── editors/vscode/                # Подсветка .pai для VS Code и Cursor
 ├── tests/                          # Модульные и интеграционные тесты (pytest)
 ├── .env.example                    # Шаблон переменных окружения
 ├── LICENSE                         # Лицензия MIT
@@ -158,7 +182,7 @@ PythonSanskrit/
 Pipeline: **Lexer (Unicode / Devanagari) → Parser (AST) → Python 3 Transpiler → Execution / Safe Sandbox**.  
 Zero external runtime dependencies — runs purely on the Python 3.10+ standard library.
 
-### Highlights (v3.0)
+### Highlights (v3.1)
 
 - **Strict compiler pipeline:** clean AST, line/column diagnostics (`LexerError`, `ParserError`), backward-compatible with v1/v2 `.pai` scripts.
 - **Full language surface:** variables (`भवतु`, `अस्मि`), output (`अस्ति`), conditionals (`यदि` / `अन्यथायदि` / `अन्यथा`), loops (`पुनः`, `पुनःपर्यन्तम्`, `प्रत्येकम् ... अन्तः`), functions (`कार्यम्`, `प्रत्यावर्तय`), Python imports (`आनय`, `ततः ... आनय`), collections, arithmetic, and boolean logic (`च`, `वा`, `न`).
@@ -189,6 +213,20 @@ cp .env.example .env
 # Set TELEGRAM_BOT_TOKEN=<your_bot_token> in .env
 python-sanskrit bot examples/telegram_bot.pai
 ```
+
+### Friendly diagnostics (v3.1)
+
+Lexer and parser errors show the line and column, the offending source line with a `^` caret, and a `Hint: did you mean ...?` for misspelled keywords (Devanagari or Latin transliteration). The CLI prints them without a Python traceback and exits with code `1`.
+
+```text
+ParserError: Неожиданный токен EOF (None)
+  --> bad.pai, line 3, col 1
+Hint (line 2): did you mean 'यदि' (yadi)?
+```
+
+### VS Code / Cursor syntax highlighting
+
+Copy [`editors/vscode/`](editors/vscode/) into `~/.vscode/extensions/` or `~/.cursor/extensions/` and restart the editor to get `.pai` highlighting.
 
 ### License & Ecosystem
 

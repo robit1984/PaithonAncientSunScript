@@ -5,11 +5,14 @@ from __future__ import annotations
 import unicodedata
 from typing import List
 
+from .diagnostics import SanskritSyntaxError
 from .tokens import KEYWORDS, Token
 
 
-class LexerError(SyntaxError):
+class LexerError(SanskritSyntaxError):
     """Raised when the lexer encounters invalid source text."""
+
+    kind = "LexerError"
 
 
 def _is_ident_start(ch: str) -> bool:
@@ -96,6 +99,12 @@ class Lexer:
         return chunk
 
     def tokenize(self) -> List[Token]:
+        try:
+            return self._tokenize()
+        except LexerError as exc:
+            raise exc.attach(self.source)
+
+    def _tokenize(self) -> List[Token]:
         tokens: List[Token] = []
         while self.pos < self.length:
             ch = self._peek()

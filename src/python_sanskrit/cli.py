@@ -17,7 +17,7 @@ from .transpiler import transpile
 def run_file(path: Path, *, extra_globals: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Read, transpile, and execute a .pai file."""
     source = path.read_text(encoding="utf-8")
-    py_code = transpile(source)
+    py_code = transpile(source, filename=str(path))
     env: Dict[str, Any] = {"__name__": "__main__", "__file__": str(path)}
     if extra_globals:
         env.update(extra_globals)
@@ -68,7 +68,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     try:
         if args.command == "transpile":
-            py_code = transpile(file_path.read_text(encoding="utf-8"))
+            py_code = transpile(file_path.read_text(encoding="utf-8"), filename=str(file_path))
             if args.output:
                 args.output.write_text(py_code + "\n", encoding="utf-8")
                 print(f"Сохранено в {args.output}")
@@ -80,7 +80,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             run_file(file_path)
             return 0
     except (LexerError, ParserError) as exc:
-        print(f"Синтаксическая ошибка: {exc}", file=sys.stderr)
+        print(str(exc), file=sys.stderr)
         return 1
     except Exception as exc:
         print(f"Ошибка: {exc}", file=sys.stderr)

@@ -3,9 +3,10 @@
 from .lexer import Lexer, LexerError
 from .parser import Parser, ParserError
 from .transpiler import Transpiler, transpile
+from .diagnostics import SanskritSyntaxError, suggest_keyword
 from .sandbox import run_safe, SandboxError
 
-__version__ = "3.0.1"
+__version__ = "3.1.0"
 
 __all__ = [
     "__version__",
@@ -17,4 +18,6 @@ __all__ = [
     "transpile",
     "run_safe",
     "SandboxError",
+    "SanskritSyntaxError",
+    "suggest_keyword",
 ]

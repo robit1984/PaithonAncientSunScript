@@ -30,11 +30,14 @@ from .ast_nodes import (
     VarExpr,
     WhileStmt,
 )
+from .diagnostics import SanskritSyntaxError
 from .tokens import Token
 
 
-class ParserError(SyntaxError):
+class ParserError(SanskritSyntaxError):
     """Raised when the parser encounters a syntax error."""
+
+    kind = "ParserError"
 
 
 class Parser:

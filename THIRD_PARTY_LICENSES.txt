@@ -5,7 +5,7 @@ THIRD-PARTY LICENSES — PythonSanskrit
 стандартной библиотеке Python 3 (без внешних runtime-зависимостей).
 
 1. Python Standard Library (CPython)
-   - Назначение: выполнение кода, разбор Unicode, HTTP-запросы к Telegram Bot API (urllib.request), JSON, AST.
+   - Назначение: выполнение кода, разбор Unicode, HTTP-запросы к Telegram Bot API (urllib.request), JSON, AST, difflib и unicodedata (подсказки опечаток и указатель ошибок).
    - Источник: https://www.python.org/
    - Лицензия: Python Software Foundation License Version 2 (PSF-2.0)
 
@@ -18,3 +18,7 @@ THIRD-PARTY LICENSES — PythonSanskrit
    - Назначение: сборка пакета по pyproject.toml.
    - Источник: https://github.com/pypa/setuptools
    - Лицензия: MIT License
+
+4. Расширение подсветки синтаксиса editors/vscode/
+   - TextMate-грамматика и конфигурация языка написаны в рамках проекта, сторонний код не используется.
+   - Лицензия: MIT (как и весь проект PythonSanskrit).

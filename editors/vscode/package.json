@@ -1,0 +1,51 @@
+{
+  "name": "python-sanskrit",
+  "displayName": "PythonSanskrit (.pai)",
+  "description": "Syntax highlighting for PythonSanskrit (.pai): Sanskrit (Devanagari) keyword dialect of Python from the SINED ecosystem.",
+  "version": "3.1.0",
+  "publisher": "sined-ecosystem",
+  "license": "MIT",
+  "homepage": "https://github.com/robit1984/PythonSanskrit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/robit1984/PythonSanskrit"
+  },
+  "bugs": {
+    "url": "https://github.com/robit1984/PythonSanskrit/issues"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "sanskrit",
+    "python",
+    "pai",
+    "transpiler",
+    "dsl"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "python-sanskrit",
+        "aliases": [
+          "PythonSanskrit",
+          "pai"
+        ],
+        "extensions": [
+          ".pai"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "python-sanskrit",
+        "scopeName": "source.python-sanskrit",
+        "path": "./syntaxes/python-sanskrit.tmLanguage.json"
+      }
+    ]
+  }
+}

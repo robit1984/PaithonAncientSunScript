@@ -1,0 +1,122 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PythonSanskrit",
+  "scopeName": "source.python-sanskrit",
+  "fileTypes": [
+    "pai"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#keyword-flow"
+    },
+    {
+      "include": "#keyword-import"
+    },
+    {
+      "include": "#storage-function"
+    },
+    {
+      "include": "#support-builtin"
+    },
+    {
+      "include": "#constant-language"
+    },
+    {
+      "include": "#keyword-comparison"
+    },
+    {
+      "include": "#keyword-logical"
+    },
+    {
+      "include": "#function-call"
+    },
+    {
+      "include": "#operator"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.python-sanskrit",
+      "match": "#.*$"
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.python-sanskrit",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.python-sanskrit",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.python-sanskrit",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.python-sanskrit",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "number": {
+      "name": "constant.numeric.python-sanskrit",
+      "match": "(?<![\\w.])\\d+(\\.\\d+)?"
+    },
+    "keyword-flow": {
+      "name": "keyword.control.flow.python-sanskrit",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(?:पुनःपर्यन्तम्|प्रत्यावर्तय|प्रत्येकम्|अन्यथायदि|अनुवर्तय|अन्यथा|विरामः|अन्तः|पुनः|यदि)(?![\\p{L}\\p{M}\\p{N}_])"
+    },
+    "keyword-import": {
+      "name": "keyword.control.import.python-sanskrit",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(?:आनय|ततः|यथा)(?![\\p{L}\\p{M}\\p{N}_])"
+    },
+    "storage-function": {
+      "name": "storage.type.function.python-sanskrit",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(?:कार्यम्|अस्मि|भवतु)(?![\\p{L}\\p{M}\\p{N}_])"
+    },
+    "support-builtin": {
+      "name": "support.function.builtin.python-sanskrit",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(?:इति\\s+उद्घोषय|अस्ति)(?![\\p{L}\\p{M}\\p{N}_])"
+    },
+    "constant-language": {
+      "name": "constant.language.python-sanskrit",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(?:असत्यम्|शून्यम्|सत्यम्)(?![\\p{L}\\p{M}\\p{N}_])"
+    },
+    "keyword-comparison": {
+      "name": "keyword.operator.comparison.python-sanskrit",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(?:न्यूनसमम्|अधिकसमम्|न्यूनम्|अधिकम्|असमम्|समम्)(?![\\p{L}\\p{M}\\p{N}_])"
+    },
+    "keyword-logical": {
+      "name": "keyword.operator.logical.python-sanskrit",
+      "match": "(?<![\\p{L}\\p{M}\\p{N}_])(?:वा|च|न)(?![\\p{L}\\p{M}\\p{N}_])"
+    },
+    "function-call": {
+      "match": "([\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.python-sanskrit"
+        }
+      }
+    },
+    "operator": {
+      "name": "keyword.operator.python-sanskrit",
+      "match": "==|!=|>=|<=|[+\\-*/%=<>]"
+    }
+  }
+}

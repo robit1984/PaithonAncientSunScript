@@ -30,6 +30,7 @@ from .ast_nodes import (
     VarExpr,
     WhileStmt,
 )
+from .diagnostics import SanskritSyntaxError
 from .lexer import Lexer
 from .parser import Parser
 
@@ -135,8 +136,14 @@ class Transpiler:
         raise TypeError(f"Неизвестный узел выражения: {type(node).__name__}")
 
 
-def transpile(source: str) -> str:
-    """Convenience helper: source (.pai) -> Python 3 source code."""
-    tokens = Lexer(source).tokenize()
-    ast_tree = Parser(tokens).parse()
+def transpile(source: str, filename: str | None = None) -> str:
+    """Convenience helper: source (.pai) -> Python 3 source code.
+
+    Lexer/parser errors carry the source, so str(err) shows the line, a caret and a typo hint.
+    """
+    try:
+        tokens = Lexer(source).tokenize()
+        ast_tree = Parser(tokens).parse()
+    except SanskritSyntaxError as exc:
+        raise exc.attach(source, filename)
     return Transpiler().transpile(ast_tree)
