@@ -1,4 +1,4 @@
-"""Command-line interface for PaithonAncientSunScript (.pai)."""
+"""Command-line interface for PythonSanskrit (.pai)."""
 
 from __future__ import annotations
 
@@ -27,10 +27,10 @@ def run_file(path: Path, *, extra_globals: Optional[Dict[str, Any]] = None) -> D
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="paithon-sunscript",
-        description="PaithonAncientSunScript — транспайлер санскритского диалекта Python (.pai)",
+        prog="python-sanskrit",
+        description="PythonSanskrit — транспайлер санскритского диалекта Python (.pai)",
     )
-    p.add_argument("--version", action="version", version=f"PaithonAncientSunScript {__version__}")
+    p.add_argument("--version", action="version", version=f"PythonSanskrit {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
 
     p_run = sub.add_parser("run", help="Выполнить .pai файл")

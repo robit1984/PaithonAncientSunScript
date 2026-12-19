@@ -3,8 +3,8 @@
 from pathlib import Path
 import pytest
 
-from paithon_sunscript.sandbox import SandboxError, run_safe
-from paithon_sunscript.cli import main as cli_main
+from python_sanskrit.sandbox import SandboxError, run_safe
+from python_sanskrit.cli import main as cli_main
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 

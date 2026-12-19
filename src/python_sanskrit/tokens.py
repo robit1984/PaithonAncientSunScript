@@ -1,4 +1,4 @@
-"""Token definitions and Sanskrit keyword mapping for PaithonAncientSunScript."""
+"""Token definitions and Sanskrit keyword mapping for PythonSanskrit."""
 
 from __future__ import annotations
 

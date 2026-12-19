@@ -1,4 +1,4 @@
-"""Recursive-descent parser for PaithonAncientSunScript (v1, v2, and v3)."""
+"""Recursive-descent parser for PythonSanskrit (v1, v2, and v3)."""
 
 from __future__ import annotations
 

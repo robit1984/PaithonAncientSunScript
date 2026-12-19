@@ -3,8 +3,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "paithon-ancient-sun-script"
-version = "3.0.0"
+name = "python-sanskrit"
+version = "3.0.1"
 description = "Open-source Python business library and Sanskrit-based transpiler DSL from the SINED ecosystem, with safe sandbox and Telegram bot example"
 readme = "README.md"
 license = {text = "MIT"}
@@ -27,14 +27,14 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://ai-startup.pro"
-Repository = "https://github.com/robit1984/PaithonAncientSunScript"
-Issues = "https://github.com/robit1984/PaithonAncientSunScript/issues"
+Repository = "https://github.com/robit1984/PythonSanskrit"
+Issues = "https://github.com/robit1984/PythonSanskrit/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-paithon-sunscript = "paithon_sunscript.cli:main"
+python-sanskrit = "python_sanskrit.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

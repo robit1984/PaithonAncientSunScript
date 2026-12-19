@@ -1,4 +1,4 @@
-"""Zero-dependency Telegram Bot API runtime callable from PaithonAncientSunScript (.pai)."""
+"""Zero-dependency Telegram Bot API runtime callable from PythonSanskrit (.pai)."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ def get_env_token(var_name: str = "TELEGRAM_BOT_TOKEN") -> str:
 
 def format_keywords_table() -> str:
     """Format the Sanskrit keyword reference for Telegram messages."""
-    lines = ["Словарь PaithonAncientSunScript:", ""]
+    lines = ["Словарь PythonSanskrit:", ""]
     for sanskrit, translit, py_equiv, desc in KEYWORD_REFERENCE:
         lines.append(f"• {sanskrit} ({translit}) -> {py_equiv} — {desc}")
     return "\n".join(lines)
@@ -176,7 +176,7 @@ class SanskritTelegramBot:
         """Start long-polling loop until KeyboardInterrupt."""
         me = self.get_me()
         username = (me.get("result") or {}).get("username", "unknown")
-        print(f"PaithonAncientSunScript bot @{username} запущен (long polling). Нажмите Ctrl+C для выхода.")
+        print(f"PythonSanskrit bot @{username} запущен (long polling). Нажмите Ctrl+C для выхода.")
         self._running = True
         try:
             while self._running:

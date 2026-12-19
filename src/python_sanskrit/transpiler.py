@@ -1,4 +1,4 @@
-"""AST-to-Python transpiler for PaithonAncientSunScript."""
+"""AST-to-Python transpiler for PythonSanskrit."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ from .parser import Parser
 
 
 class Transpiler:
-    """Translates a PaithonAncientSunScript AST into clean Python 3 code."""
+    """Translates a PythonSanskrit AST into clean Python 3 code."""
 
     def transpile(self, program: Program) -> str:
         lines: List[str] = []

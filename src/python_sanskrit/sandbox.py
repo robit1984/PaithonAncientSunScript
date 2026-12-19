@@ -1,4 +1,4 @@
-"""Safe sandboxed execution for PaithonAncientSunScript snippets (e.g. Telegram /run)."""
+"""Safe sandboxed execution for PythonSanskrit snippets (e.g. Telegram /run)."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def run_safe(source: str, *, max_output_chars: int = 2000) -> SandboxResult:
 
     python_code = transpile(source)
     tree = _validate_python_ast(python_code)
-    compiled = compile(tree, "<paithon_sandbox>", "exec")
+    compiled = compile(tree, "<python_sandbox>", "exec")
 
     buf = io.StringIO()
     env: Dict[str, Any] = {"__builtins__": dict(SAFE_BUILTINS)}

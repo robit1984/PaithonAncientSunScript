@@ -2,8 +2,8 @@
 
 import pytest
 
-from paithon_sunscript.parser import ParserError
-from paithon_sunscript.transpiler import transpile
+from python_sanskrit.parser import ParserError
+from python_sanskrit.transpiler import transpile
 
 
 def test_v1_backwards_compatibility():
@@ -48,7 +48,7 @@ def test_v2_loops_while_and_for_range():
 def test_v3_functions_imports_collections_and_methods():
     src = """
     आनय math यथा m
-    ततः paithon_sunscript.tokens आनय KEYWORDS
+    ततः python_sanskrit.tokens आनय KEYWORDS
 
     कार्यम् greet(name) {
         भवतु items = [1, 2, 3]
@@ -58,7 +58,7 @@ def test_v3_functions_imports_collections_and_methods():
     """
     py = transpile(src)
     assert "import math as m" in py
-    assert "from paithon_sunscript.tokens import KEYWORDS" in py
+    assert "from python_sanskrit.tokens import KEYWORDS" in py
     assert "def greet(name):" in py
     assert "return info.get('name', 'world')" in py
 

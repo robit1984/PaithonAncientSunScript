@@ -1,4 +1,4 @@
-"""Unicode-aware lexer for PaithonAncientSunScript (.pai)."""
+"""Unicode-aware lexer for PythonSanskrit (.pai)."""
 
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ _ONE_CHAR_TOKENS = {
 
 
 class Lexer:
-    """Converts PaithonAncientSunScript source code into a flat list of tokens."""
+    """Converts PythonSanskrit source code into a flat list of tokens."""
 
     def __init__(self, source: str) -> None:
         # Strip optional UTF-8 BOM (common on Windows PowerShell)

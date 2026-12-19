@@ -1,4 +1,4 @@
-"""Abstract Syntax Tree (AST) node definitions for PaithonAncientSunScript."""
+"""Abstract Syntax Tree (AST) node definitions for PythonSanskrit."""
 
 from __future__ import annotations
 

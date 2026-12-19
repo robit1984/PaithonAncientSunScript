@@ -1,8 +1,8 @@
-"""Unit tests for PaithonAncientSunScript lexer."""
+"""Unit tests for PythonSanskrit lexer."""
 
 import pytest
 
-from paithon_sunscript.lexer import Lexer, LexerError
+from python_sanskrit.lexer import Lexer, LexerError
 
 
 def test_v1_print_and_assign_tokens():

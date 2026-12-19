@@ -1,4 +1,4 @@
-# Функции и рекурсия в PaithonAncientSunScript
+# Функции и рекурсия в PythonSanskrit
 कार्यम् fib(n) {
     यदि (n न्यूनसमम् 1) {
         प्रत्यावर्तय n

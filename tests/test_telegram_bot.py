@@ -1,8 +1,8 @@
-"""End-to-end tests for the Telegram bot written in PaithonAncientSunScript (.pai)."""
+"""End-to-end tests for the Telegram bot written in PythonSanskrit (.pai)."""
 
 from pathlib import Path
 
-from paithon_sunscript.cli import run_file
+from python_sanskrit.cli import run_file
 
 BOT_PAI = Path(__file__).resolve().parent.parent / "examples" / "telegram_bot.pai"
 
@@ -27,7 +27,7 @@ def test_sanskrit_telegram_bot_end_to_end():
             sent_messages.append(payload)
             return {"ok": True, "result": {"message_id": len(sent_messages)}}
         if method == "getMe":
-            return {"ok": True, "result": {"username": "paithon_sanskrit_test_bot"}}
+            return {"ok": True, "result": {"username": "python_sanskrit_test_bot"}}
         if method == "getUpdates":
             return {
                 "ok": True,

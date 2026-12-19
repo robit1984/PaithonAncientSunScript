@@ -1,14 +1,14 @@
-# PaithonAncientSunScript
+# PythonSanskrit
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-2AABEE.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043.svg)](LICENSE)
-[![Python Tests](https://github.com/robit1984/PaithonAncientSunScript/actions/workflows/tests.yml/badge.svg)](https://github.com/robit1984/PaithonAncientSunScript/actions/workflows/tests.yml)
+[![Python Tests](https://github.com/robit1984/PythonSanskrit/actions/workflows/tests.yml/badge.svg)](https://github.com/robit1984/PythonSanskrit/actions/workflows/tests.yml)
 
 **Русский** | [English](#english)
 
 ---
 
-**PaithonAncientSunScript** — открытая деловая Python-библиотека и транспайлер-DSL от экосистемы [SINED](https://ai-startup.pro) (в духе подхода Нексуса: строгая структура, понятная грамматика на основе санскрита, безопасная песочница и готовый пример Telegram-бота).
+**PythonSanskrit** — открытая деловая Python-библиотека и транспайлер-DSL от экосистемы [SINED](https://ai-startup.pro) (в духе подхода Нексуса: строгая структура, понятная грамматика на основе санскрита, безопасная песочница и готовый пример Telegram-бота).
 
 Архитектурный конвейер: **лексер (Unicode / Devanagari) → парсер (AST) → транспайлер в Python 3 → выполнение / изолированная песочница**.  
 Библиотека работает исключительно на стандартной библиотеке Python 3.10+ и не требует внешних runtime-зависимостей.
@@ -21,7 +21,7 @@
 - **Полный набор языковых конструкций:** присваивание (`भवतु`, `अस्मि`), вывод (`अस्ति`), ветвления (`यदि` / `अन्यथायदि` / `अन्यथा`), циклы (`पुनः`, `पुनःपर्यन्तम्`, `प्रत्येकम् ... अन्तः`), функции (`कार्यम्`, `प्रत्यावर्तय`), импорты Python-модулей (`आनय`, `ततः ... आनय`), коллекции, методы, арифметика и логика (`च`, `वा`, `न`).
 - **Безопасная песочница (`sandbox.py`):** изолированное выполнение пользовательских сниппетов с запретом импортов, доступа к dunder-атрибутам и операций с файловой системой.
 - **Готовый Telegram-бот на санскрите:** [`examples/telegram_bot.pai`](examples/telegram_bot.pai) — рабочий long-polling бот на чистом Telegram Bot API, который принимает санскритский код через команду `/run` и безопасно исполняет его в песочнице.
-- **Python API и CLI:** библиотеку можно встраивать в собственные Python-сервисы (`transpile`, `run_safe`) или запускать из командной строки через `paithon-sunscript`.
+- **Python API и CLI:** библиотеку можно встраивать в собственные Python-сервисы (`transpile`, `run_safe`) или запускать из командной строки через `python-sanskrit`.
 
 ---
 
@@ -52,8 +52,8 @@
 ### 1. Установка
 
 ```bash
-git clone https://github.com/robit1984/PaithonAncientSunScript.git
-cd PaithonAncientSunScript
+git clone https://github.com/robit1984/PythonSanskrit.git
+cd PythonSanskrit
 pip install -e .
 ```
 
@@ -67,20 +67,20 @@ pip install -e ".[dev]"
 
 ```bash
 # Выполнить скрипт на санскрите
-paithon-sunscript run examples/hello.pai
-paithon-sunscript run examples/fibonacci.pai
+python-sanskrit run examples/hello.pai
+python-sanskrit run examples/fibonacci.pai
 
 # Посмотреть сгенерированный Python 3 код
-paithon-sunscript transpile examples/basics_v2.pai
+python-sanskrit transpile examples/basics_v2.pai
 
 # Вывести справочник ключевых слов
-paithon-sunscript keywords
+python-sanskrit keywords
 ```
 
 Использование как Python-библиотеки:
 
 ```python
-from paithon_sunscript import transpile, run_safe
+from python_sanskrit import transpile, run_safe
 
 code = "भवतु total = 6 * 7\nअस्ति total"
 py_code = transpile(code)
@@ -98,7 +98,7 @@ print(result.stdout.strip())  # 42
    ```
 3. Запустите бота:
    ```bash
-   paithon-sunscript bot examples/telegram_bot.pai
+   python-sanskrit bot examples/telegram_bot.pai
    ```
 
 Доступные команды бота: `/start`, `/help`, `/keywords`, `/about`, `/run <код на санскрите>`.
@@ -114,7 +114,7 @@ pytest -v
 ## Структура проекта
 
 ```text
-PaithonAncientSunScript/
+PythonSanskrit/
 ├── .github/workflows/tests.yml     # CI-проверка на Python 3.10–3.13
 ├── docs/grammar.md                 # Спецификация грамматики DSL
 ├── examples/
@@ -122,7 +122,7 @@ PaithonAncientSunScript/
 │   ├── basics_v2.pai               # Условия, циклы, функции
 │   ├── fibonacci.pai               # Рекурсивный расчёт Фибоначчи
 │   └── telegram_bot.pai            # Рабочий Telegram-бот на санскрите
-├── src/paithon_sunscript/
+├── src/python_sanskrit/
 │   ├── __init__.py                 # Публичный API библиотеки
 │   ├── tokens.py                   # Токены и словарь ключевых слов
 │   ├── lexer.py                    # Unicode/Devanagari-лексер
@@ -143,7 +143,7 @@ PaithonAncientSunScript/
 
 ## Лицензия и экосистема
 
-Проект `PaithonAncientSunScript` распространяется под открытой лицензией **MIT** (см. [`LICENSE`](LICENSE) и [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt)).
+Проект `PythonSanskrit` распространяется под открытой лицензией **MIT** (см. [`LICENSE`](LICENSE) и [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt)).
 
 Библиотека развивается в рамках экосистемы **[SINED](https://ai-startup.pro)** как самостоятельный открытый проект.
 
@@ -153,7 +153,7 @@ PaithonAncientSunScript/
 
 ## English
 
-**PaithonAncientSunScript** is an open-source business-grade Python library and Sanskrit-based transpiler DSL from the [SINED](https://ai-startup.pro) ecosystem (built in the spirit of the Nexus approach: strict structure, clear Sanskrit-derived grammar, an isolated execution sandbox, and a working Telegram bot example).
+**PythonSanskrit** is an open-source business-grade Python library and Sanskrit-based transpiler DSL from the [SINED](https://ai-startup.pro) ecosystem (built in the spirit of the Nexus approach: strict structure, clear Sanskrit-derived grammar, an isolated execution sandbox, and a working Telegram bot example).
 
 Pipeline: **Lexer (Unicode / Devanagari) → Parser (AST) → Python 3 Transpiler → Execution / Safe Sandbox**.  
 Zero external runtime dependencies — runs purely on the Python 3.10+ standard library.
@@ -168,15 +168,15 @@ Zero external runtime dependencies — runs purely on the Python 3.10+ standard 
 ### Quick Start
 
 ```bash
-git clone https://github.com/robit1984/PaithonAncientSunScript.git
-cd PaithonAncientSunScript
+git clone https://github.com/robit1984/PythonSanskrit.git
+cd PythonSanskrit
 pip install -e ".[dev]"
 
 # Run a .pai script
-paithon-sunscript run examples/fibonacci.pai
+python-sanskrit run examples/fibonacci.pai
 
 # Inspect transpiled Python 3 code
-paithon-sunscript transpile examples/basics_v2.pai
+python-sanskrit transpile examples/basics_v2.pai
 
 # Run tests
 pytest -v
@@ -187,9 +187,9 @@ pytest -v
 ```bash
 cp .env.example .env
 # Set TELEGRAM_BOT_TOKEN=<your_bot_token> in .env
-paithon-sunscript bot examples/telegram_bot.pai
+python-sanskrit bot examples/telegram_bot.pai
 ```
 
 ### License & Ecosystem
 
-`PaithonAncientSunScript` is released as an independent open-source project under the **MIT License** (see [`LICENSE`](LICENSE) and [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt)), developed within the **[SINED](https://ai-startup.pro)** ecosystem.
+`PythonSanskrit` is released as an independent open-source project under the **MIT License** (see [`LICENSE`](LICENSE) and [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt)), developed within the **[SINED](https://ai-startup.pro)** ecosystem.
