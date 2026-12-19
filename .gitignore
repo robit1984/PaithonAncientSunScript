@@ -1,25 +1,11 @@
-﻿# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
 venv/
-ENV/
-env.bak/
-venv.bak/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS
+dist/
+build/
+*.egg-info/
+.env
 .DS_Store
-Thumbs.db
-
-# Project specific
-*.log

@@ -1,0 +1,20 @@
+THIRD-PARTY LICENSES — PaithonAncientSunScript
+===============================================
+
+Ядро транспайлера, CLI, песочница и Telegram-рантайм написаны на чистой
+стандартной библиотеке Python 3 (без внешних runtime-зависимостей).
+
+1. Python Standard Library (CPython)
+   - Назначение: выполнение кода, разбор Unicode, HTTP-запросы к Telegram Bot API (urllib.request), JSON, AST.
+   - Источник: https://www.python.org/
+   - Лицензия: Python Software Foundation License Version 2 (PSF-2.0)
+
+2. pytest (опционально, только для запуска тестов при разработке)
+   - Назначение: запуск модульных и интеграционных тестов в tests/.
+   - Источник: https://github.com/pytest-dev/pytest
+   - Лицензия: MIT License
+
+3. setuptools (опционально, только при сборке/установке пакета через pip)
+   - Назначение: сборка пакета по pyproject.toml.
+   - Источник: https://github.com/pypa/setuptools
+   - Лицензия: MIT License

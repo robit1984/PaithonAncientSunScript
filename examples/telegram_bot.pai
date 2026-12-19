@@ -1,0 +1,59 @@
+# Telegram-бот, написанный на PaithonAncientSunScript (.pai)
+# Токен берётся из переменной окружения TELEGRAM_BOT_TOKEN (см. .env.example).
+
+ततः paithon_sunscript.telegram_runtime आनय create_bot, eval_sanskrit_for_bot, format_keywords_table
+
+कार्यम् build_bot(token, transport) {
+    भवतु bot = create_bot(token=token, transport=transport)
+
+    कार्यम् handle_start(msg, args) {
+        भवतु sender = msg.get("from", {})
+        भवतु name = sender.get("first_name", "друг")
+        प्रत्यावर्तय "नमस्ते, " + name + "!\nЯ Telegram-бот, написанный на PaithonAncientSunScript (санскритском диалекте Python).\n\nКоманды:\n/run <код> — выполнить код на санскрите\n/keywords — словарь команд языка\n/about — о проекте\n/help — справка"
+    }
+
+    कार्यम् handle_help(msg, args) {
+        प्रत्यावर्तय "Примеры для /run:\n• /run अस्ति \"नमस्ते विश्व\"\n• /run भवतु x = 6 * 7; अस्ति x\n• /run यदि (5 अधिकम् 2) { अस्ति \"да\" }"
+    }
+
+    कार्यम् handle_keywords(msg, args) {
+        प्रत्यावर्तय format_keywords_table()
+    }
+
+    कार्यम् handle_about(msg, args) {
+        प्रत्यावर्तय "PaithonAncientSunScript v3 — открытый учебный транспайлер санскритских команд в Python 3.\nАвтор идеи: Николай Тихонов (SINED)."
+    }
+
+    कार्यम् handle_run(msg, args) {
+        प्रत्यावर्तय eval_sanskrit_for_bot(args)
+    }
+
+    कार्यम् handle_text(msg, text) {
+        यदि (text.startswith("अस्ति") वा text.startswith("भवतु") वा text.startswith("अस्मि")) {
+            प्रत्यावर्तय eval_sanskrit_for_bot(text)
+        }
+        प्रत्यावर्तय "Отправьте /run <код на санскрите> или /help для примеров."
+    }
+
+    bot.on_command("start", handle_start)
+    bot.on_command("help", handle_help)
+    bot.on_command("keywords", handle_keywords)
+    bot.on_command("about", handle_about)
+    bot.on_command("run", handle_run)
+    bot.on_text(handle_text)
+    प्रत्यावर्तय bot
+}
+
+# При прямом запуске (paithon-sunscript bot examples/telegram_bot.pai) стартуем long polling.
+# В тестах можно передать RUN_BOT_LOOP = असत्यम् через окружение выполнения.
+यदि (__name__ समम् "__main__") {
+    यदि ("AUTO_START" अन्तः globals()) {
+        भवतु should_run = AUTO_START
+    } अन्यथा {
+        भवतु should_run = सत्यम्
+    }
+    यदि (should_run) {
+        भवतु live_bot = build_bot(शून्यम्, शून्यम्)
+        live_bot.run_forever()
+    }
+}

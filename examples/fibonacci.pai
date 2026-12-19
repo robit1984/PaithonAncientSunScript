@@ -1,0 +1,13 @@
+# Функции и рекурсия в PaithonAncientSunScript
+कार्यम् fib(n) {
+    यदि (n न्यूनसमम् 1) {
+        प्रत्यावर्तय n
+    }
+    प्रत्यावर्तय fib(n - 1) + fib(n - 2)
+}
+
+भवतु results = []
+पुनःपर्यन्तम् (i = 0, 8) {
+    results.append(fib(i))
+}
+अस्ति results
